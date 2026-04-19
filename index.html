@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tatsuo Miyajima Countdown Tribute</title>
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: #111;
+            color: #0ff;
+            min-height: 100vh;
+            min-width: 100vw;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100vw;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100vw;
+        }
+        header {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100vw;
+            padding-top: 2vw;
+        }
+        h1 {
+            color: #fff;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            margin: 0;
+            text-align: center;
+            width: 100vw;
+            max-width: 100vw;
+        }
+        main {
+            flex: 1 1 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 0;
+            min-width: 0;
+            padding: 0.75rem;
+            box-sizing: border-box;
+        }
+        .countdowns {
+            --grid-size: min(calc(100dvh - 110px), calc(100vw - 1.5rem));
+            display: grid;
+            grid-template-columns: repeat(11, 1fr);
+            grid-template-rows: repeat(11, 1fr);
+            gap: 0.2vmin;
+            width: var(--grid-size);
+            height: var(--grid-size);
+            aspect-ratio: 1 / 1;
+            margin: 0 auto;
+            align-items: stretch;
+            justify-items: stretch;
+            background: transparent;
+            box-sizing: border-box;
+        }
+        .digit {
+            font-size: calc(var(--grid-size) / 11 * 0.7);
+            font-weight: bold;
+            color: #0ff;
+            text-shadow: 0 0 2vw #0ff, 0 0 4vw #0ff44c;
+            transition: color 0.2s;
+            min-width: 1ch;
+            min-height: 1em;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+        footer {
+            flex: 0 0 auto;
+            color: #888;
+            font-size: 1rem;
+            text-align: center;
+            width: 100vw;
+            max-width: 100vw;
+            padding-bottom: 2vw;
+        }
+        .empty {
+            background: transparent;
+            opacity: 0;
+            pointer-events: none;
+            user-select: none;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.2rem;
+            }
+            footer {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tatsuo Miyajima Countdown Tribute</h1>
+        </header>
+        <main>
+            <div class="countdowns" id="countdowns"></div>
+        </main>
+        <footer>Inspired by Tatsuo Miyajima's iconic countdown installations</footer>
+    </div>
+    <script>
+    // 11x11 grid
+    const ROWS = 11;
+    const COLS = 11;
+    const container = document.getElementById('countdowns');
+    const digits = [];
+    // Place numbers at even rows/even cols and odd rows/odd cols
+    for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+        const isNumber = (r % 2 === 0 && c % 2 === 0) || (r % 2 === 1 && c % 2 === 1);
+        if (isNumber) {
+        const span = document.createElement('span');
+        span.className = 'digit';
+        let value = Math.floor(Math.random() * 10);
+        span.textContent = value;
+        container.appendChild(span);
+        const TOTAL_MIN = 1000;    // 1 second
+        const TOTAL_MAX = 100000;  // 100 seconds
+        const total = TOTAL_MIN + Math.random() * (TOTAL_MAX - TOTAL_MIN);
+        const interval = total / 9;
+        setInterval(() => {
+            value--;
+            if (value < 0) value = 9;
+            span.textContent = value;
+        }, interval);
+        digits.push(span);
+        } else {
+        const empty = document.createElement('span');
+        empty.className = 'empty';
+        container.appendChild(empty);
+        }
+    }
+    }
+</script>
+</body>
+</html>
